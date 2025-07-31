@@ -174,7 +174,7 @@ try
     );
     
     // 读取Excel文件
-    string excelFilePath = @"C:\Users\p\Downloads\项目明细查询-加工完成时间-2025-07-30-05-201753839635425.xlsx";
+    string excelFilePath = @"C:\Users\p\Downloads\项目明细查询-加工完成时间-2025-07-31-02-511753923141845.xlsx";
     var excelData = excelReaderService.ReadExcelFile(excelFilePath);
     
     Console.WriteLine($"\n=== Excel文件信息 ===");
@@ -229,6 +229,9 @@ try
     
     // 检查特定项目
     await CheckSpecificProject(pmsModel, logger, "C24303333CA1001");
+    
+    // 检查项目 C24303323CA1001
+    await CheckSpecificProject(pmsModel, logger, "C24303323CA1001");
     
     Console.WriteLine("\nPress any key to exit...");
     Console.ReadKey();
