@@ -49,7 +49,7 @@ static async Task TestDatabaseRecords(PersonalPMSModel.PersonalPMSModel context,
         Console.WriteLine("\n=== 创建时间统计 ===");
         var timeStats = await context.PMS项目明细报表s
             .Where(p => p.创建时间 != null)
-            .GroupBy(p => p.创建时间.Value.Date)
+            .GroupBy(p => p.创建时间!.Value.Date)
             .Select(g => new { Date = g.Key, Count = g.Count() })
             .OrderByDescending(x => x.Date)
             .Take(10)
@@ -65,6 +65,7 @@ static async Task TestDatabaseRecords(PersonalPMSModel.PersonalPMSModel context,
         Console.WriteLine("\n=== 空创建时间的记录 ===");
         var nullCreateTimeRecords = await context.PMS项目明细报表s
             .Where(p => p.创建时间 == null)
+            .OrderBy(p => p.项目编码)
             .Select(p => new { p.项目编码, p.项目名称, p.最后更新时间 })
             .Take(10)
             .ToListAsync();
@@ -107,6 +108,7 @@ static async Task CheckSpecificProject(PersonalPMSModel.PersonalPMSModel context
                 修改时间 = p.修改时间,
                 割接上线交维完成时间 = p.割接上线交维完成时间
             })
+            .OrderBy(p => p.项目编码)
             .FirstOrDefaultAsync();
 
         if (dbRecord != null)
@@ -174,7 +176,7 @@ try
     );
     
     // 读取Excel文件
-    string excelFilePath = @"C:\Users\p\Downloads\项目明细查询-加工完成时间-2025-07-31-02-511753923141845.xlsx";
+    string excelFilePath = @"C:\Users\p\Downloads\项目明细查询-加工完成时间-2026-01-06-03-141767661891311\项目明细查询-加工完成时间-2026-01-06-03-141767661891311.xlsx";
     var excelData = excelReaderService.ReadExcelFile(excelFilePath);
     
     Console.WriteLine($"\n=== Excel文件信息 ===");
