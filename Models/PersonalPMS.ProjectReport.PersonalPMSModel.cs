@@ -303,6 +303,7 @@ namespace PersonalPMSModel
             modelBuilder.Entity<PMS项目明细报表>().Property(x => x.设计单位).HasColumnName(@"设计单位").HasColumnType(@"nvarchar(max)").ValueGeneratedNever();
             modelBuilder.Entity<PMS项目明细报表>().Property(x => x.最后更新时间).HasColumnName(@"最后更新时间").HasColumnType(@"datetime2").ValueGeneratedNever();
             modelBuilder.Entity<PMS项目明细报表>().Property(x => x.创建时间).HasColumnName(@"创建时间").HasColumnType(@"datetime2").ValueGeneratedOnAdd().HasDefaultValueSql(@"NULL");
+            modelBuilder.Entity<PMS项目明细报表>().Property(x => x.修改时间).HasColumnName(@"修改时间").HasColumnType(@"datetime2").ValueGeneratedNever();
             modelBuilder.Entity<PMS项目明细报表>().HasKey(@"项目编码");
         }
 
